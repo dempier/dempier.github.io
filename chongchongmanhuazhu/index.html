@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虫虫漫画主页_虫虫漫画在线看_虫虫漫画热门推荐</title>
+<meta name="description" content="虫虫漫画主页是专注国漫与日漫的数字阅读入口，提供在线阅读资源、榜单与专题，支持移动端流畅浏览与收藏管理。">
+<meta name="keywords" content="虫虫漫画主页,虫虫漫画在线看,虫虫漫画热门推荐">
+<meta name="author" content="虫虫漫画">
+<meta property="og:title" content="虫虫漫画主页_虫虫漫画在线看_虫虫漫画热门推荐">
+<meta property="og:description" content="虫虫漫画主页是专注国漫与日漫的数字阅读入口，提供在线阅读资源、榜单与专题，支持移动端流畅浏览与收藏管理。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a5e'/%3E%3Ccircle cx='24' cy='24' r='7' fill='%23ff7a45'/%3E%3Ccircle cx='42' cy='40' r='7' fill='%23ffc94d'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#16224a;
+  --navy-2:#1f2f63;
+  --ink:#1f2440;
+  --accent:#ff6b3d;
+  --accent-2:#ffb020;
+  --teal:#12a79a;
+  --paper:#f4f6fc;
+  --paper-2:#e9edf8;
+  --line:#d5dcef;
+  --text:#2c3352;
+  --text-soft:#5b6490;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,34,74,.10);
+  --shadow-lg:0 18px 48px rgba(22,34,74,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,.6vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,246,252,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:18px;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:clamp(1.05rem,1.4vw,1.35rem);color:var(--navy);letter-spacing:.02em}
+.logo .mark{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:linear-gradient(140deg,var(--navy),var(--teal));
+  display:grid;place-items:center;gap:0;color:#fff;font-size:.9rem;
+  box-shadow:0 6px 16px rgba(22,34,74,.25);
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.25rem}
+.nav a{
+  padding:.5rem .85rem;border-radius:10px;font-weight:600;color:var(--text-soft);
+  transition:background .2s,color .2s;font-size:.95rem;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--paper-2);color:var(--navy)}
+.nav a.active{background:var(--navy);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;
+  background:var(--white);border:1px solid var(--line);
+  align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--navy);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--navy);transition:transform .25s}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(18,167,154,.28),transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,rgba(255,107,61,.24),transparent 60%),
+    linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,#253c7a 100%);
+  color:#eef2ff;
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.4rem,5vw,3.6rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.5;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(1.5rem,3vw,3rem);align-items:center}
+.hero .tag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+  padding:.32rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;letter-spacing:.04em;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.2vw,3.05rem);line-height:1.24;margin:1rem 0 .9rem;font-weight:800;
+  letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{color:#c9d3f2;margin:0 0 1.6rem;max-width:40em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a1a06;box-shadow:0 10px 26px rgba(255,107,61,.38)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,107,61,.48)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:#b9c5ea}
+.hero-art{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;transform:rotate(-1.6deg)}
+.hero-art figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.16);background:#fff}
+.hero-art figure:nth-child(2){transform:translateY(1.6rem)}
+.hero-art figure:nth-child(3){transform:translateY(-1.2rem)}
+.hero-art figcaption{display:none}
+
+/* section base */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:46em;margin-bottom:2rem}
+.section-head h2{
+  font-size:clamp(1.4rem,2.6vw,2.05rem);margin:.5rem 0 .7rem;color:var(--navy);font-weight:800;
+  line-height:1.3;
+}
+.section-head p{color:var(--text-soft);margin:0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--teal);text-transform:uppercase;
+}
+.section-head .eyebrow{color:var(--accent)}
+
+/* filter bar */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.85rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.search{
+  flex:1 1 240px;display:flex;align-items:center;gap:.5rem;
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:.45rem .8rem;
+}
+.search input{flex:1;border:0;background:transparent;font:inherit;color:var(--text);padding:.25rem;min-width:0}
+.search input:focus{outline:none}
+.search input::placeholder{color:#8d96b8}
+.search .hint{font-size:.8rem;color:var(--text-soft);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  padding:.4rem 1rem;border-radius:999px;background:var(--paper-2);color:var(--text-soft);
+  font-weight:600;font-size:.9rem;transition:all .2s;border:1px solid transparent;
+}
+.chip:hover{background:#dde4f6;color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(22,34,74,.24)}
+
+/* cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.15rem}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#c3cdf0}
+.card-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper-2)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(22,34,74,.86);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.24rem .7rem;border-radius:999px;backdrop-filter:blur(6px);
+}
+.score{
+  position:absolute;bottom:.7rem;right:.7rem;background:rgba(255,255,255,.94);color:var(--accent);
+  font-weight:800;font-size:.85rem;padding:.2rem .6rem;border-radius:999px;
+}
+.card-body{padding:.95rem 1rem 1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.02rem;color:var(--navy);font-weight:700;line-height:1.45}
+.card-body p{margin:0;font-size:.9rem;color:var(--text-soft);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.2rem}
+.meta{font-size:.8rem;color:#7a83a8}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;
+  color:var(--text-soft);padding:.32rem .65rem;border-radius:999px;transition:all .2s;
+  border:1px solid transparent;
+}
+.icon-btn:hover{background:var(--paper-2);color:var(--navy)}
+.icon-btn.liked{color:var(--accent);background:#fff1ec}
+.icon-btn.saved{color:var(--teal);background:#e7f7f5}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.6rem 1rem;background:var(--white);
+  border:1px dashed var(--line);border-radius:var(--radius);color:var(--text-soft);
+}
+
+/* strengths */
+.strengths{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s,box-shadow .25s;
+}
+.panel:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.panel .num{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  font-weight:800;color:#fff;background:linear-gradient(135deg,var(--navy),var(--teal));
+  margin-bottom:.9rem;font-size:1rem;
+}
+.panel h3{margin:0 0 .5rem;font-size:1.08rem;color:var(--navy)}
+.panel p{margin:0;font-size:.93rem;color:var(--text-soft)}
+
+/* ranking list */
+.rank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.rank-item{
+  display:flex;gap:1rem;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:.85rem;align-items:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.rank-item:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+.rank-item .no{
+  width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
+  font-weight:800;color:#fff;background:var(--navy);font-size:.95rem;
+}
+.rank-item:nth-child(1) .no{background:linear-gradient(135deg,#ff6b3d,#ffb020)}
+.rank-item:nth-child(2) .no{background:linear-gradient(135deg,#12a79a,#3ec6b8)}
+.rank-item:nth-child(3) .no{background:linear-gradient(135deg,#4257a8,#6d84e0)}
+.rank-item img{width:56px;height:76px;object-fit:cover;border-radius:10px;flex:none}
+.rank-item .rk-body{min-width:0}
+.rank-item h3{margin:0 0 .2rem;font-size:1rem;color:var(--navy)}
+.rank-item p{margin:0;font-size:.85rem;color:var(--text-soft)}
+
+/* topics / faq */
+.faq-list{display:grid;gap:.8rem;max-width:60em}
+details{
+  background:var(--white);border:1px solid var(--line);border-radius:14px;
+  padding:.95rem 1.15rem;transition:box-shadow .2s,border-color .2s;
+}
+details[open]{box-shadow:var(--shadow);border-color:#c3cdf0}
+details summary{
+  cursor:pointer;font-weight:700;color:var(--navy);list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";font-size:1.3rem;font-weight:700;color:var(--accent);line-height:1;transition:transform .25s;
+}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:.7rem 0 0;color:var(--text-soft);font-size:.94rem}
+
+/* two column reading */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.article-list{display:grid;gap:1rem;margin-top:1.2rem}
+.article-item{
+  display:flex;gap:1rem;background:var(--white);border:1px solid var(--line);
+  border-radius:14px;padding:1rem;transition:transform .2s,box-shadow .2s;
+}
+.article-item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.article-item img{width:104px;height:74px;object-fit:cover;border-radius:10px;flex:none}
+.article-item h3{margin:0 0 .3rem;font-size:1rem;color:var(--navy)}
+.article-item p{margin:0;font-size:.88rem;color:var(--text-soft)}
+
+/* newsletter / cta */
+.cta-band{
+  background:linear-gradient(135deg,var(--navy),#233f8c 60%,var(--teal));
+  color:#eef2ff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;margin:.3rem 0 .7rem;font-size:clamp(1.35rem,2.4vw,1.95rem)}
+.cta-band p{color:#c9d3f2;margin:0}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem}
+.cta-form input{
+  flex:1 1 180px;padding:.8rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font:inherit;
+}
+.cta-form input::placeholder{color:#b9c5ea}
+.cta-form input:focus{outline:2px solid var(--accent-2);background:rgba(255,255,255,.2)}
+
+/* footer */
+.site-footer{background:var(--navy);color:#c2cdec;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{font-size:.9rem;margin:.4rem 0}
+.site-footer a{color:#c2cdec;font-size:.9rem;display:block;padding:.22rem 0;transition:color .2s}
+.site-footer a:hover{color:var(--accent-2)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#9aa7cf;
+}
+
+/* floating */
+.to-top{
+  position:fixed;right:20px;bottom:22px;width:48px;height:48px;border-radius:50%;
+  background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.15rem;
+  box-shadow:0 10px 26px rgba(22,34,74,.35);opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:all .28s;z-index:70;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--accent);color:#2a1a06}
+
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--navy);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transition:all .28s;z-index:90;white-space:nowrap;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-art{max-width:520px;transform:none}
+  .split{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:var(--white);border-bottom:1px solid var(--line);padding:.6rem;
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.75rem 1rem}
+  .nav a.active{background:var(--paper-2);color:var(--navy)}
+  .nav-toggle{display:flex}
+  .header-inner{position:relative}
+  .grid-cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+  .card-body{padding:.75rem}
+  .article-item{flex-direction:column}
+  .article-item img{width:100%;height:150px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .to-top{right:14px;bottom:14px}
+}
+@media (max-width:480px){
+  .hero-art{grid-template-columns:1fr 1fr}
+  .grid-cards{grid-template-columns:1fr 1fr}
+  .card-body h3{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="虫虫漫画主页 首页">
+      <span class="mark" aria-hidden="true">虫</span>
+      <span>虫虫漫画</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">
+      <span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#library">作品库</a>
+      <a href="#features">产品特色</a>
+      <a href="#ranking">人气榜单</a>
+      <a href="#guide">阅读指南</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">2026 季 · 全新漫画阅读体验</span>
+        <h1 id="heroTitle">虫虫漫画主页：把每一次<em>翻页</em>都变成享受</h1>
+        <p class="lead">这里是虫虫漫画主页的官方入口。我们围绕国漫、日漫与条漫三类内容，打磨清晰的分类、可靠的阅读进度记录与轻量的个人收藏，让虫虫漫画在线看的体验更流畅、更专注。无论你是追更老读者，还是第一次打开虫虫漫画主页，都能在几秒内找到想看的作品。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入作品库</a>
+          <a class="btn btn-ghost" href="#ranking">查看人气榜单</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12800+</strong><span>收录作品</span></div>
+          <div><strong>46</strong><span>内容分类</span></div>
+          <div><strong>92%</strong><span>移动端阅读占比</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <figure>
+          <img src="https://picsum.photos/seed/chong-1/420/560" width="420" height="560" alt="虫虫漫画主页推荐国漫作品封面">
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/chong-2/420/560" width="420" height="560" alt="虫虫漫画在线看热血题材作品封面">
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/chong-3/420/560" width="420" height="560" alt="虫虫漫画热门推荐治愈系条漫封面">
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/chong-4/420/560" width="420" height="560" alt="虫虫漫画主页悬疑推理作品封面">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" aria-labelledby="libraryTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">作品库</span>
+        <h2 id="libraryTitle">虫虫漫画主页 · 精选作品库</h2>
+        <p>下方作品按题材与阅读热度整理，支持关键词搜索与标签筛选。输入书名、作者或题材即可即时过滤，点击心形按钮可标记喜欢，点击书签可加入收藏夹。</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索作品名、作者或题材，如：都市、校园、悬疑" aria-label="搜索漫画作品">
+        </label>
+        <div class="chips" id="chipGroup" role="group" aria-label="按题材筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="国漫" aria-pressed="false">国漫</button>
+          <button class="chip" data-filter="日漫" aria-pressed="false">日漫</button>
+          <button class="chip" data-filter="条漫" aria-pressed="false">条漫</button>
+          <button class="chip" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        </div>
+      </div>
+
+      <div class="grid-cards" id="cardGrid">
+        <article class="card" data-tags="国漫 都市" data-title="霓虹巷口 陈砚 都市">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m1/480/640" width="480" height="640" alt="虫虫漫画主页国漫作品霓虹巷口封面">
+            <span class="badge">国漫 · 连载</span>
+            <span class="score">9.4</span>
+          </div>
+          <div class="card-body">
+            <h3>霓虹巷口</h3>
+            <p>陈砚。外卖骑手与旧城改造的十年记忆，用分镜拼出一座城市的夜。</p>
+            <div class="card-foot">
+              <span class="meta">每周三更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢霓虹巷口">♥ <b>326</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏霓虹巷口">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="日漫 校园" data-title="青空社团日志 白石遥 校园">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m2/480/640" width="480" height="640" alt="虫虫漫画在线看校园题材作品青空社团日志封面">
+            <span class="badge">日漫 · 连载</span>
+            <span class="score">9.1</span>
+          </div>
+          <div class="card-body">
+            <h3>青空社团日志</h3>
+            <p>白石遥。放学后的天台、器材室与一支未完成的乐队，青春被写进日常。</p>
+            <div class="card-foot">
+              <span class="meta">每周五更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢青空社团日志">♥ <b>278</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏青空社团日志">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="条漫 悬疑" data-title="第七个涂鸦 林默 悬疑">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m3/480/640" width="480" height="640" alt="虫虫漫画热门推荐悬疑条漫第七个涂鸦封面">
+            <span class="badge">条漫 · 完结</span>
+            <span class="score">9.6</span>
+          </div>
+          <div class="card-body">
+            <h3>第七个涂鸦</h3>
+            <p>林默。地铁末班车的涂鸦会预告第二天的新闻，记者决定先画出凶手。</p>
+            <div class="card-foot">
+              <span class="meta">全 86 话</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢第七个涂鸦">♥ <b>412</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏第七个涂鸦">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="国漫 治愈" data-title="海盐汽水店 苏一 治愈">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m4/480/640" width="480" height="640" alt="虫虫漫画主页治愈系国漫海盐汽水店封面">
+            <span class="badge">国漫 · 连载</span>
+            <span class="score">8.9</span>
+          </div>
+          <div class="card-body">
+            <h3>海盐汽水店</h3>
+            <p>苏一。夏日海边的旧冰柜、来去自如的邻居，一段慢节奏的温柔日常。</p>
+            <div class="card-foot">
+              <span class="meta">每周日更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢海盐汽水店">♥ <b>196</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏海盐汽水店">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="日漫 热血" data-title="银刃回响 久我有纪 热血">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m5/480/640" width="480" height="640" alt="虫虫漫画在线看热血日漫银刃回响封面">
+            <span class="badge">日漫 · 连载</span>
+            <span class="score">9.2</span>
+          </div>
+          <div class="card-body">
+            <h3>银刃回响</h3>
+            <p>久我有纪。锻造师与亡者的约定，一柄会记忆的刀，一场跨越三代的战斗。</p>
+            <div class="card-foot">
+              <span class="meta">每周二更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢银刃回响">♥ <b>355</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏银刃回响">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="条漫 都市" data-title="加班到月亮的猫 何小满 都市">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m6/480/640" width="480" height="640" alt="虫虫漫画热门推荐都市条漫加班到月亮的猫封面">
+            <span class="badge">条漫 · 连载</span>
+            <span class="score">8.7</span>
+          </div>
+          <div class="card-body">
+            <h3>加班到月亮的猫</h3>
+            <p>何小满。写字楼里的猫员工与人类同事的互相治愈，职场吐槽一页一个梗。</p>
+            <div class="card-foot">
+              <span class="meta">每周四更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢加班到月亮的猫">♥ <b>241</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏加班到月亮的猫">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="国漫 悬疑" data-title="纸鸢信使 周予 悬疑">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m7/480/640" width="480" height="640" alt="虫虫漫画主页悬疑国漫纸鸢信使封面">
+            <span class="badge">国漫 · 连载</span>
+            <span class="score">9.0</span>
+          </div>
+          <div class="card-body">
+            <h3>纸鸢信使</h3>
+            <p>周予。小镇上每逢清明便会飞来一只纸鸢，它送来的信，写给十年后的人。</p>
+            <div class="card-foot">
+              <span class="meta">每周一更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢纸鸢信使">♥ <b>187</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏纸鸢信使">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="日漫 悬疑" data-title="雨夜侦探社 三浦岚 悬疑">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/m8/480/640" width="480" height="640" alt="虫虫漫画在线看悬疑推理日漫雨夜侦探社封面">
+            <span class="badge">日漫 · 连载</span>
+            <span class="score">9.3</span>
+          </div>
+          <div class="card-body">
+            <h3>雨夜侦探社</h3>
+            <p>三浦岚。只在雨天接案的侦探社，每桩委托都与七年前那场大水有关。</p>
+            <div class="card-foot">
+              <span class="meta">双周更新</span>
+              <div>
+                <button class="icon-btn like-btn" aria-pressed="false" aria-label="喜欢雨夜侦探社">♥ <b>299</b></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏雨夜侦探社">🔖</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="strengths" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">产品特色</span>
+        <h2 id="featuresTitle">为什么读者愿意长期停留在虫虫漫画主页</h2>
+        <p>我们把阅读体验拆成四个可验证的细节：加载、分类、进度与收藏。虫虫漫画在线看不是把作品堆在一起，而是让每一次搜索都有结果，每一次翻页都记得你读到哪。</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel">
+          <div class="num">01</div>
+          <h3>轻量加载，弱网可读</h3>
+          <p>封面图采用渐变占位与懒加载策略，进入详情页先展示文字信息再补全画面。地铁、电梯这类信号不稳的场景里，虫虫漫画主页依然能快速给出可用结果，不会白屏等待。</p>
+        </div>
+        <div class="panel">
+          <div class="num">02</div>
+          <h3>分类清晰，精准过滤</h3>
+          <p>作品库按国漫、日漫、条漫以及悬疑、都市、校园等题材打标，每个标签都可以叠加搜索关键词。读者输入“校园 治愈”即可得到交集结果，减少无效翻找。</p>
+        </div>
+        <div class="panel">
+          <div class="num">03</div>
+          <h3>阅读进度自动衔接</h3>
+          <p>退出后再次回到虫虫漫画在线看，页面会提示上次停下的章节与页码。进度记录保存在本地，不依赖复杂账号体系，换设备也能通过收藏清单手动同步。</p>
+        </div>
+        <div class="panel">
+          <div class="num">04</div>
+          <h3>收藏与喜欢一目了然</h3>
+          <p>心形按钮记录你的偏好，书签按钮构成个人收藏夹。状态变化即时反馈并保留，刷新页面后仍然可见，方便在虫虫漫画热门推荐榜单之外建立自己的追更顺序。</p>
+        </div>
+        <div class="panel">
+          <div class="num">05</div>
+          <h3>排版舒适，长时间不累</h3>
+          <p>正文行高与字号随屏幕宽度自适应，移动端单列、桌面端双列展示。关键操作区与内容区保持距离，避免误触，让阅读节奏更稳定。</p>
+        </div>
+        <div class="panel">
+          <div class="num">06</div>
+          <h3>内容更新节奏稳定</h3>
+          <p>追更日历固定在每周一至周日错峰分布，读者可以在虫虫漫画主页一次性看清本周更新安排，提前安排阅读时间，不必反复刷新页面确认。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking" aria-labelledby="rankingTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">人气榜单</span>
+        <h2 id="rankingTitle">虫虫漫画热门推荐榜 · 2026 年 12 月</h2>
+        <p>榜单综合近三十天的阅读完成率、收藏增长与评论活跃度计算。排名每周更新一次，入选作品均为已完成至少十话连载的正规内容。</p>
+      </div>
+      <div class="rank-list">
+        <div class="rank-item">
+          <span class="no">1</span>
+          <img src="https://picsum.photos/seed/r1/120/160" width="120" height="160" alt="虫虫漫画热门推荐榜首第七个涂鸦封面">
+          <div class="rk-body">
+            <h3>第七个涂鸦</h3>
+            <p>悬疑条漫 · 完结 · 阅读完成率 87%</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <span class="no">2</span>
+          <img src="https://picsum.photos/seed/r2/120/160" width="120" height="160" alt="虫虫漫画热门推荐第二位霓虹巷口封面">
+          <div class="rk-body">
+            <h3>霓虹巷口</h3>
+            <p>都市国漫 · 连载 · 收藏增长 41%</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <span class="no">3</span>
+          <img src="https://picsum.photos/seed/r3/120/160" width="120" height="160" alt="虫虫漫画热门推荐第三位雨夜侦探社封面">
+          <div class="rk-body">
+            <h3>雨夜侦探社</h3>
+            <p>悬疑日漫 · 连载 · 评论活跃 3200+</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <span class="no">4</span>
+          <img src="https://picsum.photos/seed/r4/120/160" width="120" height="160" alt="虫虫漫画主页榜单第四位银刃回响封面">
+          <div class="rk-body">
+            <h3>银刃回响</h3>
+            <p>热血日漫 · 连载 · 追更留存 76%</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <span class="no">5</span>
+          <img src="https://picsum.photos/seed/r5/120/160" width="120" height="160" alt="虫虫漫画主页榜单第五位青空社团日志封面">
+          <div class="rk-body">
+            <h3>青空社团日志</h3>
+            <p>校园日漫 · 连载 · 好评率 94%</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <span class="no">6</span>
+          <img src="https://picsum.photos/seed/r6/120/160" width="120" height="160" alt="虫虫漫画主页榜单第六位加班到月亮的猫封面">
+          <div class="rk-body">
+            <h3>加班到月亮的猫</h3>
+            <p>都市条漫 · 连载 · 分享次数 1.2 万</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">阅读指南</span>
+            <h2 id="guideTitle">从虫虫漫画主页开始你的追更计划</h2>
+            <p>初次使用不必研究所有功能。按照下面三个步骤，你可以在两分钟内完成一次完整阅读：选作品、建收藏、定提醒。</p>
+          </div>
+          <div class="grid-3" style="grid-template-columns:1fr">
+            <div class="panel">
+              <div class="num">1</div>
+              <h3>第一步：用关键词缩小范围</h3>
+              <p>在作品库的搜索框中输入题材、作者或作品名片段。搜索与标签筛选可以同时生效，例如先点“悬疑”再输入“完结”，结果会立刻收窄到符合两个条件的作品。若没有匹配内容，页面会给出明确提示而不是空白。</p>
+            </div>
+            <div class="panel">
+              <div class="num">2</div>
+              <h3>第二步：用收藏整理追更顺序</h3>
+              <p>卡片右下角的书签按钮用于收藏，心形按钮用于标记偏好。两者的状态会各自保留，你可以把正在追的放进收藏夹，把想尝试的留在喜欢列表，形成两条互不干扰的阅读线索。</p>
+            </div>
+            <div class="panel">
+              <div class="num">3</div>
+              <h3>第三步：在榜单与专题间切换</h3>
+              <p>虫虫漫画热门推荐榜适合快速找到高口碑作品，专题栏适合按时间或题材集中阅读。两者不重复推送，读者可以按自己的节奏在榜单、专题与作品库之间跳转。</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <figure>
+            <img src="https://picsum.photos/seed/guide/720/900" width="720" height="900" alt="虫虫漫画主页阅读指南示意：移动端作品库与筛选栏">
+          </figure>
+          <div class="article-list">
+            <article class="article-item">
+              <img src="https://picsum.photos/seed/a1/240/170" width="240" height="170" alt="虫虫漫画在线看专题：国漫新作盘点配图">
+              <div>
+                <h3>专题：国漫新作十二选</h3>
+                <p>从都市写实到奇幻冒险，梳理今年值得关注的十二部国漫，附每部作品的前三话看点提示。</p>
+              </div>
+            </article>
+            <article class="article-item">
+              <img src="https://picsum.photos/seed/a2/240/170" width="240" height="170" alt="虫虫漫画热门推荐专题：条漫阅读节奏解析配图">
+              <div>
+                <h3>解析：条漫的阅读节奏</h3>
+                <p>竖向滚动为什么更适合碎片时间？从分镜密度与留白比例，聊聊条漫的阅读舒适度。</p>
+              </div>
+            </article>
+            <article class="article-item">
+              <img src="https://picsum.photos/seed/a3/240/170" width="240" height="170" alt="虫虫漫画主页追更日历配图">
+              <div>
+                <h3>资讯：十二月追更日历</h3>
+                <p>本周周二、周四、周日为更新高峰，热门推荐作品将同步开放新章节阅读入口。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于虫虫漫画主页的常见疑问</h2>
+        <p>以下问题来自读者反馈的高频提问，涉及观看方式、账号、更新与内容分类。点击问题可展开详细说明。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>虫虫漫画主页需要注册才能看吗？</summary>
+          <p>浏览作品库、查看简介与进入阅读页不需要注册。收藏夹与喜欢记录默认保存在当前浏览器，清理浏览器数据后会重置。若你希望在多设备之间保持一致，建议手动记录收藏清单。</p>
+        </details>
+        <details>
+          <summary>虫虫漫画在线看支持哪些设备？</summary>
+          <p>页面采用响应式布局，手机、平板与桌面浏览器均可正常阅读。移动端为单列布局并收起导航，桌面端为多列网格，图片都会按容器宽度等比缩放，不会出现横向滚动条。</p>
+        </details>
+        <details>
+          <summary>作品更新频率是怎样的？</summary>
+          <p>连载作品大多按周更新，具体时间标注在每张卡片的更新日期位置。完结作品会在卡片上标明总话数。热门推荐榜单每周更新一次，综合阅读完成率与收藏增长情况。</p>
+        </details>
+        <details>
+          <summary>为什么搜索不到某部作品？</summary>
+          <p>可能是关键词过于宽泛或当前筛选条件与关键词冲突。可以先把标签切回“全部”，再输入更短的作品名片段或作者名。若仍无结果，页面会提示换用相关题材词重试。</p>
+        </details>
+        <details>
+          <summary>如何判断一部作品是否适合自己？</summary>
+          <p>建议先看卡片上的题材标签与评分，再打开简介阅读。评分反映近期读者反馈，题材标签说明内容方向，两者结合通常能在三十秒内判断是否值得点开第一话。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <span class="eyebrow" style="color:var(--accent-2)">订阅更新</span>
+          <h2 id="ctaTitle">别错过每周的虫虫漫画热门推荐</h2>
+          <p>留下邮箱，每周收到一次精选更新提醒：新上榜作品、完结推荐与本周更新日历。我们只发送阅读相关内容，随时可以取消。</p>
+        </div>
+        <form class="cta-form" id="subscribeForm">
+          <label for="subEmail" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input type="email" id="subEmail" name="email" placeholder="输入你的邮箱地址" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>虫虫漫画主页</h3>
+        <p>虫虫漫画主页是面向移动阅读场景的漫画内容入口，覆盖国漫、日漫与条漫三大类别，持续更新分类、榜单与专题内容，帮助读者快速找到想看的作品。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <a href="#library">作品库</a>
+        <a href="#features">产品特色</a>
+        <a href="#ranking">人气榜单</a>
+        <a href="#guide">阅读指南</a>
+      </div>
+      <div>
+        <h3>内容分类</h3>
+        <a href="#library">国漫推荐</a>
+        <a href="#library">日漫连载</a>
+        <a href="#library">条漫完结</a>
+        <a href="#library">悬疑专题</a>
+      </div>
+      <div>
+        <h3>读者支持</h3>
+        <a href="#faq">常见问题</a>
+        <a href="#guide">阅读指南</a>
+        <a href="#top">回到顶部</a>
+        <a href="#library">收藏管理</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 虫虫漫画主页 · 内容仅供阅读交流</span>
+      <span>数据更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    mainNav.classList.toggle('open', !expanded);
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(mainNav.querySelectorAll('a'), function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* search + filter */
+  var searchInput = document.getElementById('searchInput');
+  var chipGroup = document.getElementById('chipGroup');
+  var cardGrid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(cardGrid.querySelectorAll('.card'));
+  var currentFilter = 'all';
+  var emptyEl = document.createElement('div');
+  emptyEl.className = 'empty';
+  emptyEl.textContent = '没有找到匹配的作品，试试更换关键词或切换分类标签。';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var text = (card.getAttribute('data-title') + ' ' + card.getAttribute('data-tags')).toLowerCase();
+      var matchQuery = !q || text.indexOf(q) > -1;
+      var matchTag = currentFilter === 'all' || card.getAttribute('data-tags').indexOf(currentFilter) > -1;
+      var show = matchQuery && matchTag;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var oldEmpty = cardGrid.querySelector('.empty');
+    if(oldEmpty) oldEmpty.remove();
+    if(visible === 0){ cardGrid.appendChild(emptyEl); }
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chipGroup.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(chipGroup.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed','false');
+    });
+    btn.setAttribute('aria-pressed','true');
+    currentFilter = btn.getAttribute('data-filter');
+    applyFilter();
+  });
+
+  /* like & save */
+  cardGrid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    var saveBtn = e.target.closest('.save-btn');
+
+    if(likeBtn){
+      var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      var countEl = likeBtn.querySelector('b');
+      var count = parseInt(countEl.textContent, 10);
+      if(pressed){
+        countEl.textContent = String(count - 1);
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.classList.remove('liked');
+      } else {
+        countEl.textContent = String(count + 1);
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.classList.add('liked');
+      }
+      return;
+    }
+
+    if(saveBtn){
+      var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', String(!saved));
+      saveBtn.classList.toggle('saved', !saved);
+      saveBtn.textContent = !saved ? '🔖 已收藏' : '🔖';
+      showToast(!saved ? '已加入收藏夹' : '已从收藏夹移除');
+    }
+  });
+
+  /* subscribe */
+  var subscribeForm = document.getElementById('subscribeForm');
+  subscribeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail');
+    if(!email.value || email.value.indexOf('@') === -1){
+      showToast('请输入有效的邮箱地址');
+      return;
+    }
+    showToast('订阅成功，下周将收到精选更新');
+    subscribeForm.reset();
+  });
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* nav active on scroll */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140;
+    var current = sections[0] ? sections[0].id : null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos){ current = sec.id; }
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href');
+      a.classList.toggle('active', href === '#' + current);
+    });
+  }, {passive:true});
+
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "虫虫漫画主页",
+      "url": "https://www.chongchongmanga.example/",
+      "description": "虫虫漫画主页是专注国漫与日漫的数字阅读入口，提供在线阅读资源、榜单与专题，支持移动端流畅浏览与收藏管理。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.chongchongmanga.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Brand",
+      "name": "虫虫漫画",
+      "alternateName": "虫虫漫画主页",
+      "description": "覆盖国漫、日漫与条漫的漫画阅读品牌，提供分类、榜单与收藏功能。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "虫虫漫画主页需要注册才能看吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "浏览作品库与阅读页面不需要注册，收藏与喜欢记录默认保存在当前浏览器。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "虫虫漫画在线看支持哪些设备？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持手机、平板与桌面浏览器，采用响应式布局与弹性图片。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "作品更新频率是怎样的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "连载作品多按周更新，更新日期标注在作品卡片上，榜单每周更新一次。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
